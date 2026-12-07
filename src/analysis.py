@@ -6,8 +6,34 @@ from scipy import stats
 from .config import DISCOUNT_LABELS
 
 
+def format_inr(v, decimals=0):
+    """Format a number in Indian numbering system (e.g. ₹12,34,567)."""
+    sign = "-" if v < 0 else ""
+    abs_v = abs(float(v))
+    if decimals > 0:
+        s = f"{abs_v:.{decimals}f}"
+        int_part, dec_part = s.split(".")
+        dec_str = f".{dec_part}"
+    else:
+        int_part = str(round(abs_v))
+        dec_str = ""
+    if len(int_part) > 3:
+        last3 = int_part[-3:]
+        rest = int_part[:-3]
+        groups = []
+        while len(rest) > 2:
+            groups.append(rest[-2:])
+            rest = rest[:-2]
+        if rest:
+            groups.append(rest)
+        int_formatted = ",".join(reversed(groups)) + "," + last3
+    else:
+        int_formatted = int_part
+    return f"{sign}₹{int_formatted}{dec_str}"
+
+
 def money(v):
-    return f"-${abs(v):,.0f}" if v < 0 else f"${v:,.0f}"
+    return format_inr(v, decimals=0)
 
 
 def pfmt(p):
@@ -82,8 +108,8 @@ def build_insights(df, rfm_summary, rfm_meta, forecast, quality):
 
     findings = []
     findings.append(
-        f"Revenue grew from ${yr['revenue'].iloc[0]:,.0f} ({yr.index[0]}) to "
-        f"${yr['revenue'].iloc[-1]:,.0f} ({yr.index[-1]}), but the overall margin is only "
+        f"Revenue grew from {money(yr['revenue'].iloc[0])} ({yr.index[0]}) to "
+        f"{money(yr['revenue'].iloc[-1])} ({yr.index[-1]}), but the overall margin is only "
         f"{k['margin_pct']:.1f}% and {k['loss_line_pct']:.0f}% of order lines lose money.")
     findings.append(
         f"Discounts above 20% are the main profit leak: they make up "
@@ -97,7 +123,7 @@ def build_insights(df, rfm_summary, rfm_meta, forecast, quality):
         findings.append(f"Loss-making sub-categories: {names}.")
     findings.append(
         f"{best_sub_name} is the most profitable sub-category "
-        f"(${best_sub['profit']:,.0f} at {best_sub['margin_pct']:.1f}% margin).")
+        f"({money(best_sub['profit'])} at {best_sub['margin_pct']:.1f}% margin).")
     if len(loss_states):
         findings.append(
             f"{len(loss_states)} states are unprofitable overall; the worst is "
@@ -144,15 +170,15 @@ def render_report(ins):
              f"Data: {ins['quality']['rows_clean']:,} order lines, "
              f"{ins['quality']['date_range'][0]} to {ins['quality']['date_range'][1]}", "",
              "## KPIs", "",
-             f"- Revenue: ${k['revenue']:,.0f}", f"- Profit: ${k['profit']:,.0f} ({k['margin_pct']}% margin)",
-             f"- Orders: {k['orders']:,} | Customers: {k['customers']:,} | AOV: ${k['aov']:,.2f}", "",
+             f"- Revenue: {money(k['revenue'])}", f"- Profit: {money(k['profit'])} ({k['margin_pct']}% margin)",
+             f"- Orders: {k['orders']:,} | Customers: {k['customers']:,} | AOV: {format_inr(k['aov'], decimals=2)}", "",
              "## Key findings", ""]
     lines += [f"{i}. {f}" for i, f in enumerate(ins["findings"], 1)]
     lines += ["", "## Recommendations", ""]
     lines += [f"{i}. {r}" for i, r in enumerate(ins["recommendations"], 1)]
-    lines += ["", "## Forecast backtest (hold-out year)", "", "| Model | MAPE % | MAE $ |", "|---|---|---|"]
+    lines += ["", "## Forecast backtest (hold-out year)", "", "| Model | MAPE % | MAE (₹) |", "|---|---|---|"]
     for n, r in ins["forecast"]["backtest"].items():
-        lines.append(f"| {n} | {r['mape_pct']} | {r['mae']:,.0f} |")
+        lines.append(f"| {n} | {r['mape_pct']} | {money(r['mae'])} |")
     lines += ["", "## Data quality log", ""]
     lines += [f"- {k2}: {v}" for k2, v in ins["quality"].items()]
     return "\n".join(lines) + "\n"

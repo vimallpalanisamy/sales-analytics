@@ -10,10 +10,10 @@ The pipeline cleans the data, finds the profit leaks with statistical tests, seg
 
 | # | Finding | Evidence |
 |---|---|---|
-| 1 | **Discounts above 20% are the biggest profit leak.** They are 13.9% of order lines and 15.8% of revenue, but lose $135K and account for 88.7% of all losses. | Margin falls from 29.5% (no discount) to -10% (21-30%), -25% (31-50%) and -119% (51%+). Mann-Whitney p<0.001, Spearman rho = -0.65 |
-| 2 | **Illustrative upside:** if the loss on >20% discounts were avoided, profit would rise from $286K to about $422K (+47%). | Upper bound; ignores lost volume |
-| 3 | **Furniture earns almost nothing.** It has $742K revenue but a 2.5% margin (Technology 17.4%, Office Supplies 17.0%). Tables (-$17.7K), Bookcases (-$3.5K) and Supplies (-$1.2K) lose money. | Sub-category P&L |
-| 4 | **10 states are unprofitable**, worst is Texas (-$25.7K). | State P&L |
+| 1 | **Discounts above 20% are the biggest profit leak.** They are 13.9% of order lines and 15.8% of revenue, but lose ₹1,35,364 (~₹1.35L) and account for 88.7% of all losses. | Margin falls from 29.5% (no discount) to -10% (21-30%), -25% (31-50%) and -119% (51%+). Mann-Whitney p<0.001, Spearman rho = -0.65 |
+| 2 | **Illustrative upside:** if the loss on >20% discounts were avoided, profit would rise from ₹2,86,397 (~₹2.86L) to about ₹4,21,761 (~₹4.22L, +47%). | Upper bound; ignores lost volume |
+| 3 | **Furniture earns almost nothing.** It has ₹7,42,000 (~₹7.42L) revenue but a 2.5% margin (Technology 17.4%, Office Supplies 17.0%). Tables (-₹17,725), Bookcases (-₹3,473) and Supplies (-₹1,189) lose money. | Sub-category P&L |
+| 4 | **10 states are unprofitable**, worst is Texas (-₹25,729). | State P&L |
 | 5 | **Customer base is concentrated.** 258 "Champions" (of 793) produce 53.6% of revenue; 83 "Lapsed" customers produce 1.6%. | RFM + K-Means (k=4, silhouette 0.26) |
 | 6 | **Revenue is seasonal and growing** (+29.5% in 2017, +20.4% in 2018) with a Q4 peak. | Monthly series + forecast |
 

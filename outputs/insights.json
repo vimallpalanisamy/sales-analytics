@@ -813,11 +813,11 @@
     }
   },
   "findings": [
-    "Revenue grew from $483,966 (2015) to $733,215 (2018), but the overall margin is only 12.5% and 19% of order lines lose money.",
-    "Discounts above 20% are the main profit leak: they make up 13.9% of order lines and 15.8% of revenue, yet generate -$135,364 profit and 88.7% of all losses (Mann-Whitney p<0.001, Spearman rho=-0.645).",
-    "Loss-making sub-categories: Tables (-$17,725), Bookcases (-$3,473), Supplies (-$1,189).",
-    "Copiers is the most profitable sub-category ($55,618 at 37.2% margin).",
-    "10 states are unprofitable overall; the worst is Texas (-$25,729).",
+    "Revenue grew from \u20b94,83,966 (2015) to \u20b97,33,215 (2018), but the overall margin is only 12.5% and 19% of order lines lose money.",
+    "Discounts above 20% are the main profit leak: they make up 13.9% of order lines and 15.8% of revenue, yet generate -\u20b91,35,364 profit and 88.7% of all losses (Mann-Whitney p<0.001, Spearman rho=-0.645).",
+    "Loss-making sub-categories: Tables (-\u20b917,725), Bookcases (-\u20b93,473), Supplies (-\u20b91,189).",
+    "Copiers is the most profitable sub-category (\u20b955,618 at 37.2% margin).",
+    "10 states are unprofitable overall; the worst is Texas (-\u20b925,729).",
     "RFM + K-Means (k=4, silhouette 0.26) finds 'Champions': 258 customers producing 53.6% of revenue.",
     "Forecast backtest on 2018-01..2018-12: best model 'Log-linear trend + month seasonality' has MAPE 22.0% vs 24.5% for a seasonal-naive baseline and 66.0% for a moving average."
   ],

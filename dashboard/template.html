@@ -41,15 +41,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;b
 <script>
 const D = __DATA__;
 const $ = id => document.getElementById(id);
-const usd = v => '$' + Math.round(v).toLocaleString();
+const inr = v => (v < 0 ? '-₹' : '₹') + Math.round(Math.abs(v)).toLocaleString('en-IN');
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const RED = css('--red'), GREEN = css('--green'), BLUE = css('--blue');
 Chart.defaults.color = css('--muted'); Chart.defaults.borderColor = css('--line');
 const k = D.kpis;
-$('range').textContent = `${D.quality.rows_clean.toLocaleString()} order lines | ${D.quality.date_range[0]} to ${D.quality.date_range[1]}`;
-[['Revenue', usd(k.revenue)], ['Profit', usd(k.profit)], ['Profit margin', k.margin_pct + '%'],
- ['Orders', k.orders.toLocaleString()], ['Customers', k.customers.toLocaleString()],
- ['Avg order value', '$' + k.aov.toFixed(2)], ['Loss-making lines', k.loss_line_pct + '%']]
+$('range').textContent = `${D.quality.rows_clean.toLocaleString('en-IN')} order lines | ${D.quality.date_range[0]} to ${D.quality.date_range[1]}`;
+[['Revenue', inr(k.revenue)], ['Profit', inr(k.profit)], ['Profit margin', k.margin_pct + '%'],
+ ['Orders', k.orders.toLocaleString('en-IN')], ['Customers', k.customers.toLocaleString('en-IN')],
+ ['Avg order value', '₹' + k.aov.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})], ['Loss-making lines', k.loss_line_pct + '%']]
  .forEach(([l, v]) => $('kpis').insertAdjacentHTML('beforeend', `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`));
 D.findings.forEach(f => $('findings').insertAdjacentHTML('beforeend', `<li>${f}</li>`));
 D.recommendations.forEach(f => $('recs').insertAdjacentHTML('beforeend', `<li>${f}</li>`));
@@ -64,16 +64,16 @@ new Chart($('c1'), {type: 'line', data: {labels, datasets: [
   {label: 'Forecast', data: pad.concat(fc.map(f => f[1].yhat)), borderColor: RED, borderDash: [6, 4], pointRadius: 2},
   {label: 'Upper', data: pad.concat(fc.map(f => f[1].hi)), borderColor: 'transparent', backgroundColor: 'rgba(220,38,38,.12)', fill: '+1', pointRadius: 0},
   {label: 'Lower', data: pad.concat(fc.map(f => f[1].lo)), borderColor: 'transparent', pointRadius: 0}]},
-  options: {plugins: {legend: {labels: {filter: i => !['Upper', 'Lower'].includes(i.text)}}}, scales: {x: {ticks: {maxTicksLimit: 10}}, y: {ticks: {callback: usd}}}}});
+  options: {plugins: {legend: {labels: {filter: i => !['Upper', 'Lower'].includes(i.text)}}}, scales: {x: {ticks: {maxTicksLimit: 10}}, y: {ticks: {callback: inr}}}}});
 
 const bands = D.discount.bands;
 new Chart($('c2'), {type: 'bar', data: {labels: bands.map(b => b.discount_band), datasets: [{label: 'Margin %', data: bands.map(b => b.margin_pct), backgroundColor: bands.map(b => b.margin_pct < 0 ? RED : BLUE)}]}, options: {plugins: {legend: {display: false}}}});
 
 const sub = D.sub_category;
-new Chart($('c3'), {type: 'bar', data: {labels: sub.map(s => s.sub_category), datasets: [{data: sub.map(s => s.profit), backgroundColor: sub.map(s => s.profit < 0 ? RED : GREEN)}]}, options: {indexAxis: 'y', plugins: {legend: {display: false}}, scales: {x: {ticks: {callback: usd}}}}});
+new Chart($('c3'), {type: 'bar', data: {labels: sub.map(s => s.sub_category), datasets: [{data: sub.map(s => s.profit), backgroundColor: sub.map(s => s.profit < 0 ? RED : GREEN)}]}, options: {indexAxis: 'y', plugins: {legend: {display: false}}, scales: {x: {ticks: {callback: inr}}}}});
 
 const st = D.state_bottom.concat(D.state_top).sort((a, b) => a.profit - b.profit);
-new Chart($('c4'), {type: 'bar', data: {labels: st.map(s => s.state), datasets: [{data: st.map(s => s.profit), backgroundColor: st.map(s => s.profit < 0 ? RED : GREEN)}]}, options: {indexAxis: 'y', plugins: {legend: {display: false}}, scales: {x: {ticks: {callback: usd}}}}});
+new Chart($('c4'), {type: 'bar', data: {labels: st.map(s => s.state), datasets: [{data: st.map(s => s.profit), backgroundColor: st.map(s => s.profit < 0 ? RED : GREEN)}]}, options: {indexAxis: 'y', plugins: {legend: {display: false}}, scales: {x: {ticks: {callback: inr}}}}});
 
 new Chart($('c5'), {type: 'bar', data: {labels: D.rfm.map(r => r.segment), datasets: [
   {label: 'Customers', data: D.rfm.map(r => r.customers), backgroundColor: BLUE, yAxisID: 'y'},
@@ -81,7 +81,7 @@ new Chart($('c5'), {type: 'bar', data: {labels: D.rfm.map(r => r.segment), datas
   options: {scales: {y: {position: 'left'}, y1: {position: 'right', grid: {drawOnChartArea: false}}}}});
 
 let rows = '<tr><th>Model</th><th>MAPE %</th><th>MAE</th></tr>';
-Object.entries(D.forecast.backtest).forEach(([n, r]) => rows += `<tr class="${n === D.forecast.best_model ? 'best' : ''}"><td>${n}</td><td>${r.mape_pct}</td><td>${usd(r.mae)}</td></tr>`);
+Object.entries(D.forecast.backtest).forEach(([n, r]) => rows += `<tr class="${n === D.forecast.best_model ? 'best' : ''}"><td>${n}</td><td>${r.mape_pct}</td><td>${inr(r.mae)}</td></tr>`);
 $('bt').innerHTML = rows;
 </script>
 </body>

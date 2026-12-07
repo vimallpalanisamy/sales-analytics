@@ -101,8 +101,8 @@ def main():
 
     # --- Top KPI Row ---
     c1, c2, c3, c4, c5, c6 = st.columns(6)
-    c1.metric("Revenue", f"${k['revenue']:,.0f}")
-    c2.metric("Profit", f"${k['profit']:,.0f}")
+    c1.metric("Revenue", analysis.money(k["revenue"]))
+    c2.metric("Profit", analysis.money(k["profit"]))
     c3.metric("Profit Margin", f"{k['margin_pct']:.1f}%")
     c4.metric("Orders", f"{k['orders']:,}")
     c5.metric("Customers", f"{k['customers']:,}")
@@ -159,7 +159,7 @@ def main():
                 color="color",
                 color_discrete_map={"Profitable": "#2563eb", "Loss-making": "#dc2626"},
                 hover_data={"revenue": ":,.0f", "profit": ":,.0f"},
-                labels={"profit": "Profit ($)", "sub_category": ""},
+                labels={"profit": "Profit (₹)", "sub_category": ""},
             )
             fig_sub.update_layout(showlegend=False, height=360)
             st.plotly_chart(fig_sub, use_container_width=True)
@@ -182,7 +182,7 @@ def main():
             color="color",
             color_discrete_map={"Profitable": "#16a34a", "Loss-making": "#dc2626"},
             hover_data={"revenue": ":,.0f", "margin_pct": True, "orders": True},
-            labels={"profit": "Profit ($)", "state": ""},
+            labels={"profit": "Profit (₹)", "state": ""},
         )
         fig_state.update_layout(showlegend=False, height=420)
         st.plotly_chart(fig_state, use_container_width=True)
@@ -199,8 +199,8 @@ def main():
 
         s1, s2, s3, s4 = st.columns(4)
         s1.metric("Order Lines Above Cap", f"{len(above_cap):,}", f"{len(above_cap)/len(df)*100:.1f}% of lines")
-        s2.metric("Losses Above Cap", f"${avoided_loss:,.0f}")
-        s3.metric("Simulated Profit (Upper Bound)", f"${sim_profit:,.0f}", f"+{lift_pct:.1f}%")
+        s2.metric("Losses Above Cap", analysis.money(avoided_loss))
+        s3.metric("Simulated Profit (Upper Bound)", analysis.money(sim_profit), f"+{lift_pct:.1f}%")
         s4.metric("Simulated Margin", f"{sim_margin:.1f}%", f"+{sim_margin - k['margin_pct']:.1f} pp")
         st.caption(
             "Note: Upper-bound estimate assuming losses on orders above the cap are avoided without losing order volume."
@@ -283,12 +283,12 @@ def main():
                 line=dict(color="rgba(255,255,255,0)"),
                 name="~80% Interval",
             ))
-            fig_fc.update_layout(height=380, xaxis_title="Month", yaxis_title="Revenue ($)")
+            fig_fc.update_layout(height=380, xaxis_title="Month", yaxis_title="Revenue (₹)")
             st.plotly_chart(fig_fc, use_container_width=True)
 
             st.subheader("Out-of-Sample Backtest Comparison (Final 12 Months)")
             bt_rows = [
-                {"Model": name, "MAPE (%)": vals["mape_pct"], "MAE ($)": vals["mae"]}
+                {"Model": name, "MAPE (%)": vals["mape_pct"], "MAE (₹)": analysis.money(vals["mae"])}
                 for name, vals in fc_all["backtest"].items()
             ]
             st.dataframe(

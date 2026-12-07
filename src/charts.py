@@ -30,14 +30,14 @@ def make_all(df, ins):
     ax.plot(fx, f["yhat"], color=RED, ls="--", label=f"Forecast ({fc['best_model']})")
     ax.fill_between(fx, f["lo"], f["hi"], color=RED, alpha=0.15, label="~80% interval")
     ax.set_title("Monthly revenue and 6-month forecast")
-    ax.set_ylabel("Revenue ($)"); ax.legend()
+    ax.set_ylabel("Revenue (₹)"); ax.legend()
     _save(fig, "01_monthly_revenue_forecast.png")
 
     # 2 Sub-category profit
     s = pd.DataFrame(ins["sub_category"]).sort_values("profit")
     fig, ax = plt.subplots(figsize=(8, 6))
     ax.barh(s["sub_category"], s["profit"], [RED if v < 0 else GREEN for v in s["profit"]])
-    ax.set_title("Profit by sub-category"); ax.set_xlabel("Profit ($)")
+    ax.set_title("Profit by sub-category"); ax.set_xlabel("Profit (₹)")
     _save(fig, "02_subcategory_profit.png")
 
     # 3 Discount vs margin
@@ -53,7 +53,7 @@ def make_all(df, ins):
     st = st.sort_values("profit")
     fig, ax = plt.subplots(figsize=(8, 6))
     ax.barh(st["state"], st["profit"], color=[RED if v < 0 else GREEN for v in st["profit"]])
-    ax.set_title("Most and least profitable states"); ax.set_xlabel("Profit ($)")
+    ax.set_title("Most and least profitable states"); ax.set_xlabel("Profit (₹)")
     _save(fig, "04_state_profit.png")
 
     # 5 RFM segments
